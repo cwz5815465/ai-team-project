@@ -32,3 +32,25 @@ AI 多智能体协同项目。
 ```
 
 > PLAN.md、AGENTS.md 与 tasks/ 的内容由 Codex 在分析项目后生成。
+
+## 本地运行与验证
+
+本项目零 npm 依赖，使用 Node.js 24 LTS（Node.js 22 亦可运行，所用 API 兼容）。
+
+启动应用（终端保持运行）：
+
+```bash
+node src/server.mjs
+```
+
+打开 `http://127.0.0.1:3000/`。待办数据保存在项目根目录的 `data/todos.json`；删除 `data/` 目录即可清空本地数据。
+
+运行自动化测试（无需安装依赖，使用内置 `node:test`）：
+
+```bash
+node --test
+```
+
+测试使用临时目录与随机端口，占用完即清理，不读写 `data/todos.json`。当前覆盖：真实 HTTP API 契约、输入校验、并发与持久化、损坏数据保护，以及页面动作模块 `src/public/todo-actions.mjs` 的四类动作与错误处理。
+
+真实浏览器验收步骤与实测记录见 [`test/browser-smoke.md`](test/browser-smoke.md)。
