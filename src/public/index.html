@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>待办清单</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="page">
+    <h1>待办清单</h1>
+
+    <form id="todo-form" class="add-form" novalidate>
+      <label for="todo-input">新待办标题</label>
+      <div class="add-row">
+        <input id="todo-input" name="title" type="text" maxlength="200" autocomplete="off" placeholder="输入标题后按回车添加">
+        <button id="todo-submit" type="submit">添加</button>
+      </div>
+    </form>
+
+    <p id="status" class="status" role="status" aria-live="polite">正在加载待办…</p>
+    <p id="error" class="error" role="alert" aria-live="assertive" hidden></p>
+    <button id="retry" class="retry" type="button" hidden>重试加载</button>
+
+    <ul id="todo-list" class="todo-list" aria-label="待办列表"></ul>
+  </main>
+
+  <script type="module" src="/app.mjs"></script>
+</body>
+</html>
