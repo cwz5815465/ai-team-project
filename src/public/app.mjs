@@ -12,13 +12,21 @@ const retry = document.getElementById('retry');
 
 let todos = [];
 let busy = false;
+let loadEpoch = 0;
 
 function setBusy(value) {
   busy = value;
   submit.disabled = value;
+  input.disabled = value;
+  retry.disabled = value;
   for (const control of list.querySelectorAll('input, button')) {
     control.disabled = value;
   }
+}
+
+function beginWrite() {
+  loadEpoch++;
+  setBusy(true);
 }
 
 function showError(message) {
@@ -73,17 +81,24 @@ function render() {
 }
 
 async function load() {
+  const epoch = ++loadEpoch;
   showError('');
   setStatus('正在加载待办…');
   retry.hidden = true;
+  setBusy(true);
   try {
-    todos = await actions.load();
+    const loaded = await actions.load();
+    if (epoch !== loadEpoch) return;
+    todos = loaded;
     render();
     setStatus('');
   } catch (error) {
+    if (epoch !== loadEpoch) return;
     setStatus('');
     showError(error.message);
     retry.hidden = false;
+  } finally {
+    if (epoch === loadEpoch) setBusy(false);
   }
 }
 
@@ -93,7 +108,7 @@ form.addEventListener('submit', async (event) => {
 
   const title = input.value;
   showError('');
-  setBusy(true);
+  beginWrite();
   try {
     const created = await actions.add(title);
     todos.push(created);
@@ -118,7 +133,7 @@ list.addEventListener('change', async (event) => {
   const next = target.checked;
 
   showError('');
-  setBusy(true);
+  beginWrite();
   try {
     const updated = await actions.setCompleted(id, next);
     const index = todos.findIndex((entry) => entry.id === id);
@@ -137,7 +152,7 @@ list.addEventListener('click', async (event) => {
 
   const id = target.dataset.id;
   showError('');
-  setBusy(true);
+  beginWrite();
   try {
     await actions.remove(id);
     todos = todos.filter((entry) => entry.id !== id);
