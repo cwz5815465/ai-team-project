@@ -38,7 +38,7 @@ async function readTodos(dataFile) {
   if (!Array.isArray(items) || !items.every(validTodo)) {
     throw new Error('存储数据损坏');
   }
-  if (new Set(items.map((item) => item.id)).size !== items.length) {
+  if (new Set(items.map((item) => item.id.toLowerCase())).size !== items.length) {
     throw new Error('存储数据损坏');
   }
   return items;
