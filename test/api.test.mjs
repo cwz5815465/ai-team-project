@@ -147,28 +147,45 @@ test('非法百分号编码：先判方法，再安全解码', async () => {
 test('并发创建无丢失，重启后状态一致', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'todo-persist-test-'));
   const dataFile = join(dir, 'todos.json');
+  const byId = (list) => [...list].sort((a, b) => a.id.localeCompare(b.id));
+  let server = null;
   try {
-    let server = createServer({ dataFile });
+    server = createServer({ dataFile });
     server.listen(0, '127.0.0.1');
     await once(server, 'listening');
     let base = `http://127.0.0.1:${server.address().port}`;
     const results = await Promise.all(Array.from({ length: 20 }, (_, i) =>
       fetch(`${base}/api/todos`, { method: 'POST', ...json({ title: `并发-${i}` }) })));
     assert.ok(results.every((r) => r.status === 201));
-    assert.equal(await fetch(`${base}/api/todos`).then((r) => r.json()).then((list) => list.length), 20);
+    const created = await Promise.all(results.map((r) => r.json()));
+    const expectedTitles = Array.from({ length: 20 }, (_, i) => `并发-${i}`);
+    assert.deepEqual(
+      created.map((t) => t.title).sort(),
+      [...expectedTitles].sort(),
+      '20 条创建的标题必须完整'
+    );
+    assert.equal(new Set(created.map((t) => t.id)).size, 20, '20 条创建的 ID 必须唯一');
+    assert.ok(created.every((t) => t.completed === false));
+
+    // 并发写入的落盘顺序不确定，按 ID 排序后比较完整记录，避免顺序误判。
+    const before = await fetch(`${base}/api/todos`).then((r) => r.json());
+    assert.deepEqual(byId(before), byId(created), '创建后列表应包含全部 20 条完整记录');
     server.close();
     await once(server, 'close');
+    server = null;
 
     server = createServer({ dataFile });
     server.listen(0, '127.0.0.1');
     await once(server, 'listening');
     base = `http://127.0.0.1:${server.address().port}`;
-    const list = await fetch(`${base}/api/todos`).then((r) => r.json());
-    assert.equal(list.length, 20);
-    assert.equal(list.filter((t) => t.title === '并发-7').length, 1);
-    server.close();
-    await once(server, 'close');
+    const after = await fetch(`${base}/api/todos`).then((r) => r.json());
+    // 重启不改变存储顺序，因此完整列表（ID/标题/完成态/顺序）必须逐项一致。
+    assert.deepEqual(after, before, '重启前后完整列表（ID/标题/完成态/顺序）必须一致');
   } finally {
+    if (server && server.listening) {
+      server.close();
+      await once(server, 'close');
+    }
     await rm(dir, { recursive: true, force: true });
   }
 });
