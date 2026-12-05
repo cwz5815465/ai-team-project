@@ -21,13 +21,18 @@ function httpError(status, message) {
   return error;
 }
 
-function sendJson(res, status, payload) {
+function sendJson(res, status, payload, headers = {}) {
   const body = JSON.stringify(payload);
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
     'Content-Length': Buffer.byteLength(body),
+    ...headers,
   });
   res.end(body);
+}
+
+function methodNotAllowed(res, allow) {
+  sendJson(res, 405, { error: '方法不允许' }, { Allow: allow });
 }
 
 function sendError(res, error) {
@@ -144,13 +149,21 @@ export function createServer({ dataFile } = {}) {
           sendJson(res, 201, await store.add(todo));
           return;
         }
-        res.writeHead(405, { Allow: 'GET, POST' });
-        res.end();
+        methodNotAllowed(res, 'GET, POST');
         return;
       }
 
       if (match) {
-        const id = decodeURIComponent(match[1]);
+        if (req.method !== 'PATCH' && req.method !== 'DELETE') {
+          methodNotAllowed(res, 'PATCH, DELETE');
+          return;
+        }
+        let id;
+        try {
+          id = decodeURIComponent(match[1]);
+        } catch {
+          throw httpError(400, '待办 ID 编码无效');
+        }
         if (req.method === 'PATCH') {
           if (!isJsonRequest(req)) throw httpError(415, '需要 application/json');
           const completed = parseCompleted(await readBody(req));
@@ -165,9 +178,6 @@ export function createServer({ dataFile } = {}) {
           res.end();
           return;
         }
-        res.writeHead(405, { Allow: 'PATCH, DELETE' });
-        res.end();
-        return;
       }
 
       if (pathname.startsWith('/api/')) {
@@ -175,9 +185,13 @@ export function createServer({ dataFile } = {}) {
         return;
       }
 
+      if (!STATIC_FILES.has(pathname)) {
+        sendError(res, httpError(404, '未找到资源'));
+        return;
+      }
+
       if (req.method !== 'GET') {
-        res.writeHead(405, { Allow: 'GET' });
-        res.end();
+        methodNotAllowed(res, 'GET');
         return;
       }
 

@@ -8,9 +8,15 @@ function missing(error) {
   return error && error.code === 'ENOENT';
 }
 
+const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 function validTodo(value) {
-  return value !== null && typeof value === 'object' && !Array.isArray(value) &&
-    typeof value.id === 'string' && typeof value.title === 'string' &&
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
+  const keys = Object.keys(value).sort();
+  if (keys.join(',') !== 'completed,id,title') return false;
+  return typeof value.id === 'string' && UUID_PATTERN.test(value.id) &&
+    typeof value.title === 'string' && value.title === value.title.trim() &&
+    value.title.length >= 1 && value.title.length <= 200 &&
     typeof value.completed === 'boolean';
 }
 
@@ -30,6 +36,9 @@ async function readTodos(dataFile) {
     throw new Error('存储数据损坏');
   }
   if (!Array.isArray(items) || !items.every(validTodo)) {
+    throw new Error('存储数据损坏');
+  }
+  if (new Set(items.map((item) => item.id)).size !== items.length) {
     throw new Error('存储数据损坏');
   }
   return items;
