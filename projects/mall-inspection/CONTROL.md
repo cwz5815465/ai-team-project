@@ -20,14 +20,16 @@
 | 任务 | 交付物 | 状态 | Issue | PR | 分支 |
 |---|---|---|---|---|---|
 | TASK-001 | 公区巡检主表 | DONE，Issue 已关闭，合并提交 `ce3da96` | [#12][issue-12] | [#13][pr-13] | `workbuddy/issue-12` |
-| TASK-002 | 店内选检副表 | 待 Muse 建单，与 TASK-003 并行 | — | — | 建单后按实际 Issue 编号填写 |
-| TASK-003 | 点位台账与节点日历模板 | 待 Muse 建单，与 TASK-002 并行 | — | — | 建单后按实际 Issue 编号填写 |
+| TASK-002 | 店内选检副表 | READY，待 WorkBuddy 认领 | [#16][issue-16] | — | `workbuddy/issue-16` |
+| TASK-003 | 点位台账与节点日历模板 | READY，待 WorkBuddy 认领 | [#17][issue-17] | — | `workbuddy/issue-17` |
 | TASK-004 | 现场使用与试填指南 | 待 TASK-002、003 均合入 `main` 后再派 | — | — | — |
 
-实施状态以 GitHub Issue 标签为准。未建单的任务只记录派工安排，建单后由 Muse 标记 `READY`。
+实施状态以 GitHub Issue 标签为准。本轮两项已建单并标记 `READY`，WorkBuddy 可按登记分支认领，Muse 接手状态跟踪。
 
 [issue-12]: https://github.com/cwz5815465/ai-team-project/issues/12
 [pr-13]: https://github.com/cwz5815465/ai-team-project/pull/13
+[issue-16]: https://github.com/cwz5815465/ai-team-project/issues/16
+[issue-17]: https://github.com/cwz5815465/ai-team-project/issues/17
 
 ## 当前指令
 
