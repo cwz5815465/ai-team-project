@@ -11,40 +11,34 @@
 | 项 | 值 |
 |---|---|
 | 项目 | mall-inspection（商场视觉巡检） |
-| 阶段 | TASK-001 已闭环；TASK-002/003/004 待派 |
+| 阶段 | TASK-001、002 已闭环，TASK-003 已合入待结案，TASK-004 待冻结验收与派工 |
 | 更新人 | Codex |
-| 更新日期 | 2026-12-07 |
+| 更新日期 | 2026-12-08 |
 
 ## 任务状态总览
 
 | 任务 | 交付物 | 状态 | Issue | PR | 分支 |
 |---|---|---|---|---|---|
 | TASK-001 | 公区巡检主表 | DONE，Issue 已关闭，合并提交 `ce3da96` | [#12][issue-12] | [#13][pr-13] | `workbuddy/issue-12` |
-| TASK-002 | 店内选检副表 | READY，待 WorkBuddy 认领 | [#16][issue-16] | — | `workbuddy/issue-16` |
-| TASK-003 | 点位台账与节点日历模板 | READY，待 WorkBuddy 认领 | [#17][issue-17] | — | `workbuddy/issue-17` |
-| TASK-004 | 现场使用与试填指南 | 待 TASK-002、003 均合入 `main` 后再派 | — | — | — |
+| TASK-002 | 店内选检副表 | DONE，Issue 已关闭，合并提交 `eee4259` | [#16][issue-16] | [#19][pr-19] | `workbuddy/issue-16` |
+| TASK-003 | 点位台账与节点日历模板 | CODEX_REVIEW，已合入 `f836ec1`，待 Muse 核实结案 | [#17][issue-17] | [#20][pr-20] | `workbuddy/issue-17` |
+| TASK-004 | 现场使用与试填指南 | 前三项已合入，待冻结验收与派工 | — | — | — |
 
-实施状态以 GitHub Issue 标签为准。本轮两项已建单并标记 `READY`，WorkBuddy 可按登记分支认领，Muse 接手状态跟踪。
+任务状态以 GitHub Issue 标签为准。终审通过的任务在人工合并并经 Muse 核实后结案。
 
 [issue-12]: https://github.com/cwz5815465/ai-team-project/issues/12
 [pr-13]: https://github.com/cwz5815465/ai-team-project/pull/13
 [issue-16]: https://github.com/cwz5815465/ai-team-project/issues/16
+[pr-19]: https://github.com/cwz5815465/ai-team-project/pull/19
 [issue-17]: https://github.com/cwz5815465/ai-team-project/issues/17
+[pr-20]: https://github.com/cwz5815465/ai-team-project/pull/20
+[review-20]: https://github.com/cwz5815465/ai-team-project/pull/20#issuecomment-7507302401
 
 ## 当前指令
 
-**下一步执行者**。Muse 为 TASK-002、TASK-003 分别建 Issue 并行派给 WorkBuddy，先确认没有对应 Issue。两项均可开工；TASK-004 留到 TASK-002、003 合入后。
-
-| 任务包 | 已满足的前置 | WorkBuddy 交付白名单 |
-|---|---|---|
-| [TASK-002 店内选检副表](tasks/TASK-002.md) | 需求、材料、规划和 D1、D2、D4 已进入 `main` | `projects/mall-inspection/checklists/STORE-SPOT-CHECK.md` |
-| [TASK-003 点位台账与年度氛围节点日历](tasks/TASK-003.md) | 需求、材料、规划和 D5 已进入 `main`；本轮验收空白模板及模拟试填 | `projects/mall-inspection/templates/PUBLIC-POINT-REGISTER.md`、`projects/mall-inspection/templates/ANNUAL-AMBIENCE-CALENDAR.md` |
-
-**开工交接**。Muse 在每个 Issue 写入任务包、执行者、依赖、实际分支和下次检查点，并附本调度 PR 的固定提交链接和对应编号清单，开工前锁定。建单后回传两个 Issue 链接。WorkBuddy 从最新 `main` 分别创建 `workbuddy/issue-<实际编号>`；一任务一 Issue、一分支、一 PR，均以 `main` 为目标分支。
-
-**检查点**。Muse 在 WorkBuddy 认领时核对分支；下一检查点为两个任务各自提交 PR 和逐条自测证据，具备条件的任务可先进入首审。
-
-**负责人动作**。转发本轮指令给 Muse。现场盘点和模板启用按既定 D5 流程办理。
+- **Muse**。核实 PR #20 已随提交 `f836ec1` 合入后，将 [Issue #17][issue-17] 标为 `DONE` 并关闭。
+- **Codex**。TASK-001～003 均已合入，下一步为 [TASK-004 现场使用与试填指南](tasks/TASK-004.md) 冻结验收清单并按流程派工。
+- **现场启用**。盘点及模板实际启用按 D5 办理。[PR #20 终审报告][review-20] 已记录 P-DEMO-004 节点归属待补，尺寸判定独立保留。
 
 ## 本轮验收清单（开工前写死，审查不得临时加码）
 
@@ -99,3 +93,4 @@ Muse 开工前将通用条目和本任务条目逐条写入 Issue，并关联本
 |---|---|---|
 | 2026-12-07 | 建板；TASK-001 标记 DONE；切换为 Codex 集中调度模式 | WorkBuddy（初建，后续交 Codex 维护） |
 | 2026-12-07 | 确认 TASK-001 已结案；下达 TASK-002、003 并行派工，冻结 G-01～02、002-01～05、003-01～05；TASK-004 待依赖合入后派工 | Codex |
+| 2026-12-08 | 同步 TASK-002 合并与结案、TASK-003 合入与终审裁定；TASK-004 合入依赖已齐 | Codex |
