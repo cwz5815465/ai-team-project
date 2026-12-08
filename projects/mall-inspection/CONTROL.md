@@ -11,7 +11,7 @@
 | 项 | 值 |
 |---|---|
 | 项目 | mall-inspection（商场视觉巡检） |
-| 阶段 | TASK-001～003 已闭环，TASK-004 验收已冻结，待建单 |
+| 阶段 | TASK-001～003 已闭环，TASK-004 验收已冻结，待 WorkBuddy 认领 |
 | 更新人 | Codex |
 | 更新日期 | 2026-12-08 |
 
@@ -22,7 +22,7 @@
 | TASK-001 | 公区巡检主表 | DONE，Issue 已关闭，合并提交 `ce3da96` | [#12][issue-12] | [#13][pr-13] | `workbuddy/issue-12` |
 | TASK-002 | 店内选检副表 | DONE，Issue 已关闭，合并提交 `eee4259` | [#16][issue-16] | [#19][pr-19] | `workbuddy/issue-16` |
 | TASK-003 | 点位台账与节点日历模板 | DONE，Issue 已关闭，合并提交 `f836ec1` | [#17][issue-17] | [#20][pr-20] | `workbuddy/issue-17` |
-| TASK-004 | 现场使用与试填指南 | 前置已齐，验收已冻结，待建单 | — | — | — |
+| TASK-004 | 现场使用与试填指南 | READY，待 WorkBuddy 认领 | [#23][issue-23] | — | `workbuddy/issue-23` |
 
 任务状态以 GitHub Issue 标签为准。终审通过的任务在人工合并并经 Muse 核实后结案。
 
@@ -33,11 +33,12 @@
 [issue-17]: https://github.com/cwz5815465/ai-team-project/issues/17
 [pr-20]: https://github.com/cwz5815465/ai-team-project/pull/20
 [review-20]: https://github.com/cwz5815465/ai-team-project/pull/20#issuecomment-7507302401
+[issue-23]: https://github.com/cwz5815465/ai-team-project/issues/23
 
 ## 当前指令
 
 - **WorkBuddy**。实施 [TASK-004 现场使用与试填指南](tasks/TASK-004.md)，只提交 `projects/mall-inspection/checklists/FIELD-GUIDE.md`。主表、副表和两个模板均已合入 `main`，现场正式验收仍按 D3、D5、D6 的生效条件办理。
-- **检查点**。开工前以工单所指的固定提交锁定清单。WorkBuddy 从最新 `main` 建 `workbuddy/issue-<实际编号>`，认领时回报实际分支和检查点；下一检查点为提交指向 `main` 的 PR，按编号逐条附指南位置、运行证据与结果，再交 Muse 首审。
+- **检查点**。开工前以工单所指的固定提交锁定清单。WorkBuddy 按 [Issue #23][issue-23] 从最新 `main` 建 `workbuddy/issue-23`，认领时回报实际分支和检查点；下一检查点为提交指向 `main` 的 PR，按编号逐条附指南位置、运行证据与结果，再交 Muse 首审。
 - **范围裁定**。P-DEMO-004 的台账更正走独立小 PR。TASK-004 按 004-04 说明终审裁定，实施只使用指南白名单。
 
 ## 本轮验收清单（开工前写死，审查不得临时加码）
@@ -107,3 +108,4 @@ G-01、G-02 与 004-01～004-07 为本任务开工前冻结的完整清单。Wor
 | 2026-12-07 | 确认 TASK-001 已结案；下达 TASK-002、003 并行派工，冻结 G-01～02、002-01～05、003-01～05；TASK-004 待依赖合入后派工 | Codex |
 | 2026-12-08 | 同步 TASK-002 合并与结案、TASK-003 合入与终审裁定；TASK-004 合入依赖已齐 | Codex |
 | 2026-12-08 | 核实 TASK-003 已结案，冻结 TASK-004 正式清单并裁定 P-DEMO-004 台账样例走独立小 PR | Codex |
+| 2026-12-08 | 建立 TASK-004 工单 #23，验收锁定，交 WorkBuddy 认领 | Codex |
